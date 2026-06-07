@@ -1,0 +1,92 @@
+/* PetClinic Custom CSS */
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f8fffe;
+}
+
+/* Navbar tweaks */
+.navbar-dark.bg-success {
+    background: linear-gradient(135deg, #198754 0%, #146c43 100%) !important;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+/* Card polish */
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Table tweaks */
+.table th {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f0faf5;
+}
+
+/* Button polish */
+.btn-success {
+    background: linear-gradient(135deg, #198754, #146c43);
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #146c43, #0f5132);
+    border-color: #146c43;
+}
+
+.btn-outline-success {
+    border-color: #198754;
+    color: #198754;
+}
+
+.btn-outline-success:hover {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+/* Footer */
+.footer {
+    font-size: 0.875rem;
+}
+
+/* Alert polish */
+.alert {
+    border-radius: 10px;
+    border-left: 4px solid;
+}
+
+.alert-success { border-left-color: #198754; }
+.alert-danger  { border-left-color: #dc3545; }
+.alert-info    { border-left-color: #0dcaf0; }
+
+/* Badge */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* Responsive helpers */
+@media (max-width: 576px) {
+    .container { padding-left: 1rem; padding-right: 1rem; }
+}

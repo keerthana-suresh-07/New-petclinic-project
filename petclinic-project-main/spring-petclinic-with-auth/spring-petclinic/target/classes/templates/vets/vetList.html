@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: htmlhead('PetClinic :: Veterinarians')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="flex-grow-1">
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0"><i class="fa fa-user-md me-2"></i>Our Veterinarians</h4>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Specialties</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="vet : ${vets}">
+                            <td th:text="${vet.firstName + ' ' + vet.lastName}" class="fw-semibold"></td>
+                            <td>
+                                <span th:if="${vet.nrOfSpecialties == 0}" class="badge bg-secondary">none</span>
+                                <span th:each="spec : ${vet.specialtiesSorted}"
+                                      class="badge bg-success me-1" th:text="${spec.name}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/webjars/bootstrap/5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

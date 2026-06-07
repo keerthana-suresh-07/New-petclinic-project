@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: htmlhead('PetClinic :: Find Owners')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="flex-grow-1">
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fa fa-search me-2"></i>Find Owners</h4>
+                </div>
+                <div class="card-body">
+                    <div th:if="${notFound}" class="alert alert-warning py-2 mb-3">
+                        <i class="fa fa-exclamation-circle me-1"></i>No owners found with that last name.
+                    </div>
+                    <form th:action="@{/owners}" method="get">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                                <input class="form-control" id="lastName" name="lastName"
+                                       th:value="${owner?.lastName}"
+                                       placeholder="Last name (leave blank to find all)"/>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fa fa-search me-1"></i>Find Owner
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-white border-top-0 text-end">
+                    <a th:href="@{/owners/new}" class="btn btn-outline-success btn-sm">
+                        <i class="fa fa-plus me-1"></i>Add Owner
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/webjars/bootstrap/5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

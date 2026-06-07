@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>PetClinic &mdash; Login</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/dist/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/4.7.0/css/font-awesome.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/petclinic.css}"/>
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            display: flex;
+            align-items: center;
+        }
+        .auth-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+        .auth-card .card-header {
+            background: linear-gradient(135deg, #198754, #146c43);
+            padding: 2rem;
+            text-align: center;
+            border: none;
+        }
+        .auth-card .card-body { padding: 2rem; }
+        .btn-success-custom {
+            background: linear-gradient(135deg, #198754, #146c43);
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: opacity 0.2s;
+        }
+        .btn-success-custom:hover { opacity: 0.9; }
+        .form-control { border-radius: 8px; padding: 0.6rem 1rem; }
+        .form-control:focus { border-color: #198754; box-shadow: 0 0 0 0.2rem rgba(25,135,84,.2); }
+        .input-group-text { border-radius: 8px 0 0 8px; background: #f8f9fa; color: #198754; }
+        .divider { position: relative; text-align: center; margin: 1.2rem 0; }
+        .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #dee2e6; }
+        .divider span { position: relative; background: white; padding: 0 0.75rem; color: #6c757d; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-sm-8 col-md-6 col-lg-5 col-xl-4">
+            <div class="card auth-card">
+                <div class="card-header">
+                    <i class="fa fa-heartbeat fa-2x text-white mb-2 d-block"></i>
+                    <h4 class="text-white mb-0 fw-bold">PetClinic</h4>
+                    <p class="text-white-50 small mb-0">Sign in to continue</p>
+                </div>
+                <div class="card-body">
+
+                    <!-- Success message after registration -->
+                    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show py-2" role="alert">
+                        <i class="fa fa-check-circle me-1"></i>
+                        <span th:text="${successMessage}"></span>
+                        <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- Login error -->
+                    <div th:if="${param.error}" class="alert alert-danger py-2" role="alert">
+                        <i class="fa fa-exclamation-circle me-1"></i>
+                        Invalid username or password.
+                    </div>
+
+                    <!-- Logout message -->
+                    <div th:if="${param.logout}" class="alert alert-info py-2" role="alert">
+                        <i class="fa fa-info-circle me-1"></i>
+                        You have been logged out.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                <input type="text" class="form-control" id="username" name="username"
+                                       placeholder="Enter your username" required autofocus/>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password"
+                                       placeholder="Enter your password" required/>
+                            </div>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success btn-success-custom text-white">
+                                <i class="fa fa-sign-in me-2"></i>Sign In
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="divider"><span>Don't have an account?</span></div>
+
+                    <div class="text-center mt-3">
+                        <a th:href="@{/register}" class="btn btn-outline-success w-100" style="border-radius:8px;">
+                            <i class="fa fa-user-plus me-2"></i>Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-muted small mt-3">
+                &copy; 2024 PetClinic &mdash; Spring Boot Demo
+            </p>
+        </div>
+    </div>
+</div>
+<script th:src="@{/webjars/bootstrap/5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

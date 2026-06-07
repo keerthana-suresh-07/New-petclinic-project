@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: htmlhead('PetClinic :: Pet')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="flex-grow-1">
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fa fa-paw me-2"></i>
+                        <span th:text="${pet.isNew()} ? 'New Pet' : 'Edit Pet'">Pet</span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-light border mb-3">
+                        <strong>Owner:</strong>
+                        <span th:text="${owner.firstName + ' ' + owner.lastName}"></span>
+                    </div>
+                    <form th:object="${pet}"
+                          th:action="${pet.isNew()} ? @{'/owners/' + ${owner.id} + '/pets/new'} : @{'/owners/' + ${owner.id} + '/pets/' + ${pet.id} + '/edit'}"
+                          method="post">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Name</label>
+                                <input class="form-control" th:field="*{name}"
+                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{name}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Birth Date</label>
+                                <input type="date" class="form-control" th:field="*{birthDate}"
+                                       th:classappend="${#fields.hasErrors('birthDate')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{birthDate}">Error</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Type</label>
+                                <select class="form-select" th:field="*{type}"
+                                        th:classappend="${#fields.hasErrors('type')} ? 'is-invalid'">
+                                    <option value="">-- Select Type --</option>
+                                    <option th:each="t : ${types}" th:value="${t.name}" th:text="${t.name}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{type}">Error</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success me-2">
+                                <i class="fa fa-save me-1"></i>Save Pet
+                            </button>
+                            <a th:href="@{'/owners/' + ${owner.id}}" class="btn btn-outline-secondary">
+                                <i class="fa fa-times me-1"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/webjars/bootstrap/5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

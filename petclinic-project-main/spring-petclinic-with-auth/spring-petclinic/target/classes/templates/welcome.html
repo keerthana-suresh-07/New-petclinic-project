@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: htmlhead('PetClinic :: Home')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow-1">
+    <div class="container-fluid px-0">
+        <!-- Hero Banner -->
+        <div class="bg-success text-white py-5 mb-4" style="background: linear-gradient(135deg, #198754 0%, #146c43 100%) !important;">
+            <div class="container text-center py-3">
+                <i class="fa fa-heartbeat fa-4x mb-3 d-block" style="opacity:0.9;"></i>
+                <h1 class="display-4 fw-bold">Welcome to PetClinic</h1>
+                <p class="lead mt-2">A demo application for Spring Boot — now with secure login!</p>
+                <div class="mt-4">
+                    <a th:href="@{/owners/find}" class="btn btn-light btn-lg me-2 shadow-sm">
+                        <i class="fa fa-search me-1"></i>Find Owners
+                    </a>
+                    <a th:href="@{/owners/new}" class="btn btn-outline-light btn-lg shadow-sm">
+                        <i class="fa fa-plus me-1"></i>Add Owner
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash message -->
+        <div class="container" th:if="${message}">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fa fa-check-circle me-2"></i><span th:text="${message}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="container py-3">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center py-4">
+                            <i class="fa fa-search fa-2x text-success mb-3 d-block"></i>
+                            <h5 class="card-title">Find Owners</h5>
+                            <p class="card-text text-muted">Search for pet owners by last name</p>
+                            <a th:href="@{/owners/find}" class="btn btn-success btn-sm">Search</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center py-4">
+                            <i class="fa fa-user-md fa-2x text-success mb-3 d-block"></i>
+                            <h5 class="card-title">Our Vets</h5>
+                            <p class="card-text text-muted">Meet our team of veterinarians</p>
+                            <a th:href="@{/vets.html}" class="btn btn-success btn-sm">View Vets</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center py-4">
+                            <i class="fa fa-plus-circle fa-2x text-success mb-3 d-block"></i>
+                            <h5 class="card-title">Register Owner</h5>
+                            <p class="card-text text-muted">Add a new pet owner to the system</p>
+                            <a th:href="@{/owners/new}" class="btn btn-success btn-sm">Add New</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/webjars/bootstrap/5.3.3/dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
